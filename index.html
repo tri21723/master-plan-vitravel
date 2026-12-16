@@ -148,7 +148,7 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--rule)}
 
 <section class="band" id="detail" style="background:var(--soft)"><div class="wrap">
 <h2>Chi tiết từng việc: ai làm, ra sản phẩm gì, dùng file nào</h2>
-<p>Cùng dữ liệu với sơ đồ, xếp theo giai đoạn. Vai trò theo <code>MASTER_PLAN.md</code> mục "Vai trò": CN chủ nhiệm, B1–N2 sáu người gán theo ba miền, PX1–PX3 người phân xử, HP người đo hiệu năng, MH phụ trách mô hình, NT nghiệm thu.</p>
+<p>Cùng dữ liệu với sơ đồ, xếp theo giai đoạn. Vai trò theo <code>MASTER_PLAN.md</code> mục "Vai trò": CN chủ nhiệm, B1–N2 sáu người gán theo ba miền, phân xử do người thứ ba nhóm miền khác (không có người riêng), HP người đo hiệu năng ngoài nhóm, MH phụ trách mô hình, NT nghiệm thu.</p>
 <div id="stages"></div>
 </div></section>
 
@@ -170,7 +170,7 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--rule)}
 <li><b>Phú Quốc</b>: khoảng 5 video POOL lên GOLD trước khi rút test; không cào mới.</li>
 <li><b>Phát hành</b>: Zenodo hạn chế, giữ DOI, kèm datasheet trước khi nộp; công khai sau khi bài được nhận và có ý kiến P2.</li>
 </ol>
-<p><b>Còn chờ xác nhận:</b> P2 đã nộp chưa, P3 (lịch thầy góp ý), P5 (code benchmark), P6 (GPU), danh sách 3 người phân xử và người đo hiệu năng.</p>
+<p><b>Còn thiếu người:</b> người đo hiệu năng ngoài nhóm (trước 22/12), NT (trước 24/12), MH (code benchmark trước tuần 3). <b>Để sau:</b> P2, GPU (trước 05/02). <b>Hỏi thầy:</b> lịch góp ý P3.</p>
 </div>
 </div>
 </div></section>
@@ -206,31 +206,31 @@ const N=[
 ['pilotprep',1,0,'done','Rút pilot 300 và đưa vào Label Studio (O6)','09/12','CN','Đã rút 300 bình luận và tạo tasks_pilot.json (08/12, hash trong qc_log). Đã nhập đủ 6 project × 300 task và thử xuất nhãn.','vitravel_collect.py pilot --n 300 --max-per-channel 10; clean/pilot_300.jsonl; tasks_pilot.json'],
 ['g4',1,0,'gate','G4: bàn giao','10/12, buổi họp','NT','Checklist 8.4: 300 task trong Label Studio, 9 tin "đăng nhập OK", P2 đã nộp, P3 đã xác nhận, MH chạy thử P5.','KE_HOACH_DEN_10-12.md mục 8.4'],
 ['p5',1,1,'now','P5: code benchmark chạy trên dữ liệu giả','quá hạn 10/12, chờ xác nhận','MH','Chia tập theo video, baseline, lời nhắc LLM, chỉ số, bootstrap chạy được từ đầu đến cuối.','chưa có trong repo'],
-['p1',1,3,'done','P1: 6 người gán và 3 người phân xử','10/12','CN','6 người gán đã làm pilot. Còn xác nhận: 3 người phân xử, 1 người đo hiệu năng không gán và không phân xử test.','KE_HOACH_DEN_10-12.md mục 1'],
+['p1',1,3,'done','P1: người gán và phân xử','10/12','CN','6 người gán, chia 3 nhóm miền; phân xử bằng người thứ ba nhóm miền khác, CN quyết cuối. Còn tìm: 1 người ngoài nhóm đo hiệu năng (trước 22/12), NT (trước 24/12), MH.','KE_HOACH_DEN_10-12.md mục 1'],
 ['p4',1,3,'done','P4: Label Studio và tài khoản','09/12','CN','Đã dựng, 6 dự án pilot, xuất nhãn qua absa_labelstudio.py chạy được.','label_config.xml; scripts/labelstudio_pilot_projects.py'],
 ['p2',1,3,'now','P2: hồ sơ pháp chế và đạo đức','quá hạn 10/12, chờ xác nhận','CN','Đã nộp chưa? Chỉ cần có kết quả trước khi công khai dữ liệu; không chặn việc nộp bài.','docs/ban_nhap_02-12.md'],
-['p3',1,3,'now','P3: lịch góp ý của thầy','quá hạn 10/12, chờ xác nhận','CN','Thầy xác nhận đọc bản thảo tuần 13–14 (05 – 18/03/2027).','docs/ban_nhap_02-12.md'],
-['p6',1,3,'now','P6: GPU và ngân sách API LLM','chốt trước 05/02','CN','5 seed cho mọi thiết lập: khối lượng khoảng 1,7 lần phương án cũ. LLM: ít nhất 1 mô hình đóng và 2 mô hình mở.',''],
+['p3',1,3,'now','P3: lịch góp ý của thầy','chờ xác nhận','CN','Lần ngắn quanh 24/12: thiết kế lấy mẫu, đáp án, phân xử. Lần chính 05 – 18/03: đóng góp, phương pháp, benchmark, đạo đức, chọn tạp chí (MASTER_PLAN mục 8).','docs/ban_nhap_02-12.md'],
+['p6',1,3,'now','P6: GPU','chốt trước 05/02','CN','5 seed cho mọi thiết lập: khối lượng khoảng 1,7 lần phương án cũ. Ngân sách API LLM không phải ràng buộc.',''],
 ['pilot',2,0,'done','Đào tạo và gán thử pilot 300','tuần 1–2','6 người gán','Đã nộp đủ 1.800 lượt và đối chiếu 6 bản xuất với Label Studio ngày 15/12.','clean/pilot_300.jsonl'],
 ['kappa',2,0,'now','Nghiệm thu gán thử (14.4): đo đồng thuận, sửa lỗi schema','16 – 17/12','CN; 6 người gán','Đã đo 16/12: κ khoảng 0,77, F1 span 0,47 / 0,62. Còn sửa 165 lỗi schema trong issues.csv rồi chạy lại.','scripts/iaa.py; pilot/iaa/'],
-['key',2,0,'now','Đáp án 150 câu và sát hạch từng người (13.5)','17 – 20/12','3 người phân xử; CN','100 câu sát hạch và 50 câu đào tạo từ pilot đã phân xử. Đạt khi κ target, category, polarity ≥ 0,70 và F1 span ≥ 0,70 so với đáp án. Chưa đạt thì đào tạo lại, sát hạch bằng tập khác, chưa gán test.','pilot/exports/KEY.json; iaa.py'],
-['afilter',2,1,'later','Bộ lọc train: lọc bớt câu ít thông tin','đến 20/12','MH','LLM chấm điểm câu trong video train; khoảng 85% câu đoán có khía cạnh, 15% câu đoán không có; trần cho câu chỉ có VIDEO_QUALITY; ưu tiên negative, mã hiếm. Tỷ lệ câu có khía cạnh cần đạt 64–83% theo điểm đến. Đo trên pilot; ghi selection_strategy.','MASTER_PLAN.md mục 2'],
+['key',2,0,'now','Đáp án 150 câu và sát hạch từng người (13.5)','17 – 20/12','CN; họp cả nhóm ca khó','Đáp án từ nhãn đa số, ca khó CN quyết. Sát hạch bằng nhãn pilot đã có, không gán thêm. Đạt khi κ target, category, polarity ≥ 0,70 và F1 span ≥ 0,70 so với đáp án. Chưa đạt thì đào tạo lại, sát hạch bằng tập khác, chưa gán test.','pilot/exports/KEY.json; iaa.py'],
+['afilter',2,1,'later','Bộ lọc train: lọc bớt câu ít thông tin','đến 20/12','CN (chưa có MH)','LLM chấm điểm câu trong video train; khoảng 85% câu đoán có khía cạnh, 15% câu đoán không có; trần cho câu chỉ có VIDEO_QUALITY; ưu tiên negative, mã hiếm. Tỷ lệ câu có khía cạnh cần đạt 64–83% theo điểm đến. Đo trên pilot; ghi selection_strategy.','MASTER_PLAN.md mục 2'],
 ['pqgold',2,0,'later','Phú Quốc: đưa khoảng 5 video POOL lên GOLD','chọn 20/12, làm 22/12','CN','Kênh mới, nhiều bình luận, kênh lớn nhất ≤ 20%; tổng 37 video (trong khung 30–40). finalize, clean, report, log, ghi hash mới. Không cào mới.','MASTER_PLAN.md mục 1'],
 ['bmpilot',2,1,'later','Chạy thử pipeline trên pilot','tuần 1–2','MH','Pipeline không lỗi trên 300 câu đã gán.',''],
 ['sec3',2,2,'later','Related Work và §3 xây dựng dữ liệu','tuần 1–2','CN','§3.2–3.5 dùng số đã khóa: funnel làm sạch theo lý do, QC theo điểm đến kèm KTC95%, PII theo nhóm che.','meta/qc_log.md; KE_HOACH_DU_AN.md mục 4'],
 ['pool',2,4,'later','Mở rộng POOL có mục tiêu','11/12 – 31/01','CN','Ưu tiên Phú Quốc; ghi thô và sạch theo miền; QC riêng phần tự động. Cần port channel-scan và autoscreen vào script hiện hành.','GUIDE_CRAWLING.md mục 6; docs/ViTravel_thu_thap_du_lieu_0512.zip'],
-['v14',2,0,'gate','Hướng dẫn v1.4 khóa','19 – 22/12','CN, 3 người phân xử','Quy tắc ranh giới span; DESTINATION ↔ SERVICE; OVERALL ↔ SCENERY ↔ ATTRACTION; OPINION ↔ OTHER; neutral ↔ positive; context_used cho khía cạnh ẩn; gán kép 10%. Có lịch sử phiên bản.',''],
+['v14',2,0,'gate','Hướng dẫn v1.4 khóa','19 – 22/12','CN, họp cả nhóm','Quy tắc ranh giới span; DESTINATION ↔ SERVICE; OVERALL ↔ SCENERY ↔ ATTRACTION; OPINION ↔ OTHER; neutral ↔ positive; context_used cho khía cạnh ẩn; gán kép 10%. Có lịch sử phiên bản.',''],
 ['draw',2,0,'now','Chia split, rút test, dev và 2 tập chẩn đoán','22 – 23/12','CN','Chia theo video, phân tầng điểm đến × video_type. Test 500 và dev 250 mỗi điểm đến, lấy tự nhiên. Tập chẩn đoán ngữ cảnh 100–150 câu mỗi điểm đến; tập chẩn đoán phương ngữ 150–200 câu mỗi miền, lấy từ video test. 100 câu/điểm đến cho đo hiệu năng người. Chèn 5% câu có đáp án. Ghi hash.','meta/qc_log.md; MASTER_PLAN.md mục 2'],
 ['gpilot',2,0,'gate','Cổng pilot 24/12','24/12','NT','14.4 đạt, không còn lỗi schema; kết quả sát hạch; v1.4 khóa; test đã rút. Ghi meta/nghiem_thu.md.','meta/nghiem_thu.md'],
-['test',3,0,'later','Gán kép test 3.000 câu và 2 tập chẩn đoán','25/12 – 14/01','Người gán đã đạt sát hạch, 2 cặp luân phiên','500 câu mỗi điểm đến, 100% gán kép, gán từ đầu không dùng LLM; thêm khoảng 1.050–1.500 câu chẩn đoán gán kép; phân xử trong 1–2 ngày.',''],
+['test',3,0,'later','Gán kép test 3.000 câu và 2 tập chẩn đoán','25/12 – 14/01','6 người gán đã đạt sát hạch; phân xử bằng người miền khác','500 câu mỗi điểm đến, 100% gán kép, gán từ đầu không dùng LLM; thêm khoảng 1.050–1.500 câu chẩn đoán gán kép; phân xử trong 1–2 ngày.',''],
 ['testlock',3,0,'gate','Khóa tập test và tập chẩn đoán','14/01/2027','CN','IAA sau hiệu chỉnh (dàn ý §4.5: trước và sau) được lưu.','scripts/iaa.py'],
 ['bmprelim',3,1,'later','Benchmark sơ bộ trên phần test đã khóa','tuần 3–5','MH','Smoke test trên dữ liệu thật; chọn mô hình và siêu tham số bằng dev.',''],
 ['sec41',3,2,'later','§4.1–4.3: lược đồ nhãn, quy trình','tuần 3','CN','Bản nháp §4.1–4.3 theo hướng dẫn v1.4.',''],
 ['datasheet',3,2,'later','Datasheet và data statement','tuần 3–5','CN','Datasheet, data statement cho bộ dữ liệu.',''],
 ['llm',4,0,'done','Nguồn nhãn: LLM gán trước một phần train','chốt 09/12','CN','LLM gán trước một phần train, người sửa toàn bộ (LLM_CORRECTED); dev và test gán tay từ đầu (HUMAN).','MASTER_PLAN.md mục 1'],
-['train',4,0,'later','Gán train/dev khoảng 12.000 câu theo đợt hằng tuần','tuần 4–8','Người gán, 3 người phân xử','Gán kép 10%; chèn 5% câu có đáp án; ghi annotation_seconds, label_source, selection_strategy; họp hiệu chỉnh hằng tuần; gán từ đầu một mẫu nhỏ để đo độ lệch do LLM.',''],
+['train',4,0,'later','Gán train/dev khoảng 12.000 câu theo đợt hằng tuần','tuần 4–8','6 người gán; người thứ ba miền khác phân xử','Gán kép 10%; chèn 5% câu có đáp án; ghi annotation_seconds, label_source, selection_strategy; họp hiệu chỉnh hằng tuần; gán từ đầu một mẫu nhỏ để đo độ lệch do LLM.',''],
 ['aspchk',4,0,'gate','Mốc kiểm khía cạnh (2.4.2)','tuần 6, ~22/01','CN','Đếm khía cạnh theo điểm đến; điểm đến nào chưa chắc đạt 2.000 thì tăng số câu train của điểm đến đó.','validate_absa.py --stats'],
-['human',4,0,'later','Đo hiệu năng người trên 600 câu test','tuần 5–6','1 người không gán, không phân xử test, đã đạt sát hạch','F1 của con người theo từng tác vụ, dùng cho §4.6.','scripts/iaa.py'],
+['human',4,0,'later','Đo hiệu năng người trên 600 câu test','tuần 5–6','1 người ngoài 6 người gán, đã đạt sát hạch','F1 của con người theo từng tác vụ, dùng cho §4.6.','scripts/iaa.py'],
 ['goldlock',4,0,'gate','Khóa toàn bộ GOLD','04/02/2027, trước Tết','CN','validate_absa.py --stats --check-sampling hợp lệ 100%; ≥ 2.000 khía cạnh mỗi điểm đến (tính cả VIDEO_QUALITY); ≥ 300 câu phương ngữ mỗi miền hoặc ghi số thật; không trùng video giữa các split.','scripts/validate_absa.py'],
 ['bmtrend',4,1,'later','Chạy xu hướng trên khoảng 50% train','tuần 6','MH','Kiểm tra xu hướng kết quả, không trùng video giữa train/dev/test.',''],
 ['sec44',4,2,'later','§4.4–4.7 IAA, hiệu năng người, chi phí; §5 thống kê','tuần 4–8','CN','Bản nháp §4.4–5 bằng số IAA trước và sau hiệu chỉnh, thời gian gán và thống kê cuối.',''],
@@ -301,7 +301,7 @@ const M=[['G1: video đã chốt, GOLD đã thu','03/12','report không còn "ch
 ['G3: khóa dữ liệu','09/12','O1–O5, O7, O8 đạt hoặc có lý do trong qc_log','Xử lý R1–R3','Đã khóa snapshot, có hash; chưa ghi biên bản','now'],
 ['G4: bàn giao','10/12','Checklist 8.4: 300 task, 9 tài khoản, P2, P3, P5, P6','Ghi việc thiếu, người, hạn mới','P1, P4 xong; P2, P3, P5, P6 chờ xác nhận','now'],
 ['Cổng pilot','24/12','14.4: κ target, category, sentiment ≥ 0,60 (mục tiêu 0,80), không còn lỗi schema. 13.5: từng người κ và F1 span ≥ 0,70 so với đáp án. v1.4 đã khóa, test đã rút','κ < 0,60: sửa hướng dẫn, gán thử lại. Người chưa đạt sát hạch: đào tạo lại, sát hạch tập khác, chưa gán test','κ khoảng 0,77 (16/12); còn 165 lỗi schema; chưa có đáp án','now'],
-['Hướng dẫn v1.4 khóa','22/12','Có lịch sử phiên bản; quy tắc ranh giới span; 3 người phân xử thống nhất đáp án','Dời rút test, dùng tuần dự phòng','',''],
+['Hướng dẫn v1.4 khóa','22/12','Có lịch sử phiên bản; quy tắc ranh giới span; đáp án đã chốt','Dời rút test, dùng tuần dự phòng','',''],
 ['Khóa tập test','14/01/2027','3.000 câu và 2 tập chẩn đoán gán kép, phân xử xong, IAA sau hiệu chỉnh','Benchmark sơ bộ chờ','',''],
 ['Mốc kiểm khía cạnh','tuần 6, ~22/01/2027','Mỗi điểm đến đang đúng tiến độ ≥ 2.000 khía cạnh','Tăng số câu train của điểm đến đó (2.4.2)','',''],
 ['Khóa toàn bộ GOLD','04/02/2027','validate_absa --check-sampling 100%; ≥ 2.000 khía cạnh/điểm đến; ≥ 300 câu phương ngữ mỗi miền hoặc ghi số thật; split không trùng video','Benchmark chính thức trượt qua Tết','',''],
