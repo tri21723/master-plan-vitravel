@@ -106,7 +106,7 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--rule)}
 <body>
 <header class="band"><div class="wrap hero"><div>
 <h1>Lộ trình ViTravel-ABSA: từ dữ liệu YouTube đến Paper 1</h1>
-<p class="lead">Mục tiêu 1 là bộ dữ liệu GOLD khoảng 15.000 bình luận du lịch gán nhãn ABSA, một benchmark tái lập được và Paper 1 nộp <i>Language Resources and Evaluation</i> ngày <b>25/03/2027</b>, hạn cứng 31/03. Đến 16/12/2026, pilot 300 đã gán xong và đã đo đồng thuận: <b>κ target, category, sentiment khoảng 0,77</b>, nhưng hai người thường chọn đoạn văn bản dài ngắn khác nhau cho cùng một khía cạnh. Tuần này cần lập đáp án, sát hạch từng người, khóa hướng dẫn v1.4 và rút tập test trước cổng 24/12. Kế hoạch chi tiết: <code>MASTER_PLAN.md</code>. <a href="https://vitravel-huong-dan-gan-nhan.vercel.app">Hướng dẫn gán nhãn</a>.</p>
+<p class="lead">Mục tiêu 1 là bộ dữ liệu GOLD khoảng 15.000 bình luận du lịch gán nhãn ABSA, một benchmark tái lập được và Paper 1 nộp <i>Language Resources and Evaluation</i> ngày <b>25/03/2027</b>, hạn cứng 31/03. Đến 16/12/2026, pilot 300 đã gán xong và đã đo đồng thuận: <b>κ target, category, sentiment khoảng 0,77</b>, nhưng hai người thường chọn đoạn văn bản dài ngắn khác nhau cho cùng một khía cạnh. Ngày 16/12 đã rút tập test, dev và hai tập chẩn đoán, đã có bản nháp đáp án 150 câu. Trước cổng 24/12 còn: sửa lỗi schema, duyệt 41 câu đáp án tranh chấp, sát hạch từng người, khóa hướng dẫn v1.4. Kế hoạch chi tiết: <code>MASTER_PLAN.md</code>. <a href="https://vitravel-huong-dan-gan-nhan.vercel.app">Hướng dẫn gán nhãn</a>.</p>
 </div>
 <div class="figs">
 <div><b>202.556</b><span>bình luận thô, 6 điểm đến</span></div>
@@ -122,7 +122,7 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--rule)}
 <h2>Pilot 300 · Đồng thuận đo ngày 16/12</h2>
 <p>1.794 lượt gán (6 người × 299 câu, bỏ câu ví dụ C036362). 40% lượt gán có khía cạnh, trung bình 1,34 khía cạnh trên mỗi câu có khía cạnh. Chi tiết trong <code>pilot/iaa/report.md</code>, chạy bằng <code>scripts/iaa.py</code>.</p>
 <p><b>Nghiệm thu gán thử (mục 14.4)</b> xét đồng thuận giữa các người gán. κ target <b>0,771</b>, category <b>0,768</b>, sentiment <b>0,771</b>: trên mức tối thiểu 0,60, chưa tới mục tiêu 0,80, nên không phải gán thử lại. F1 span khía cạnh đạt 0,465 nếu tính khớp chính xác và 0,623 nếu tính chồng lấn; lệch chủ yếu ở ranh giới span. Còn 165 lỗi schema phải sửa.</p>
-<p><b>Sát hạch từng người (mục 13.5)</b> là một cổng khác: κ và F1 span ≥ 0,70 <b>so với đáp án</b> trên 100 câu. Hiện chưa có đáp án; sẽ lập từ 150 câu pilot đã phân xử trước 20/12.</p>
+<p><b>Sát hạch từng người (mục 13.5)</b> là một cổng khác: κ và F1 span ≥ 0,70 <b>so với đáp án</b> trên 100 câu. Bản nháp đáp án 150 câu đã có (<code>pilot/key/</code>), còn 41 câu tranh chấp chờ CN quyết trước 18/12; lập từ 150 câu pilot đã phân xử trước 20/12.</p>
 </div></section>
 <section class="band" id="graph-sec"><div class="wrap">
 <h2>Mọi nhánh đều đi qua hai cổng: khóa dữ liệu 09/12 và khóa GOLD 04/02</h2>
@@ -167,10 +167,10 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--rule)}
 <li><b>VIDEO_QUALITY</b> được tính vào mốc 2.000 khía cạnh; §5 báo thêm số không tính VIDEO_QUALITY.</li>
 <li><b>Seed</b>: 5 cho mọi mô hình tinh chỉnh, mọi thiết lập (theo dàn ý §6.3).</li>
 <li><b>Nguồn nhãn</b>: LLM gán trước một phần train (<code>LLM_CORRECTED</code>); dev và test gán tay. Gán kép 10% train/dev.</li>
-<li><b>Phú Quốc</b>: khoảng 5 video POOL lên GOLD trước khi rút test; không cào mới.</li>
+<li><b>Phú Quốc</b>: khoảng 8 video POOL lên GOLD, vào train (test đã rút 16/12); người duyệt chấm ≥ 10/20 như S6; không cào mới. Đề xuất 16/12, chờ CN chốt (5 video ước tính chỉ được khoảng 1.900 khía cạnh).</li>
 <li><b>Phát hành</b>: Zenodo hạn chế, giữ DOI, kèm datasheet trước khi nộp; công khai sau khi bài được nhận và có ý kiến P2.</li>
 </ol>
-<p><b>Còn thiếu người:</b> người đo hiệu năng ngoài nhóm (trước 22/12), NT (trước 24/12), MH (code benchmark trước tuần 3). <b>Để sau:</b> P2, GPU (trước 05/02). <b>Hỏi thầy:</b> lịch góp ý P3.</p>
+<p><b>Còn thiếu người:</b> người đo hiệu năng ngoài nhóm (trước 22/12), NT (trước 24/12), MH (code benchmark trước tuần 3). <b>Để sau:</b> P2, GPU (trước 05/02). <b>Hỏi thầy:</b> lịch góp ý P3 (bản tóm tắt <code>docs/tom_tat_gui_thay.md</code>). <b>Cần CN chốt:</b> số video Phú Quốc, khóa API LLM cho bộ lọc train, ngưỡng F1 span sát hạch (chính xác hay chồng lấn), cách ghép cặp gán test.</p>
 </div>
 </div>
 </div></section>
@@ -284,7 +284,7 @@ const d0=new Date(2026,10,27),wkDate=w=>{const d=new Date(d0);d.setDate(d.getDat
 const dayPct=dt=>((dt-d0)/864e5/7/SPAN*100).toFixed(2);
 const COL={0:'var(--slate)',A:'var(--pru)',B:'var(--och)',C:'var(--plum)'};
 const GT=[['0','Chuẩn bị (tuần −1 đến 0)',[['Thu thập, làm sạch, kiểm tra (O1–O8)',-1,0],['Tuyển người gán, phân xử (P1)',-1,0],['Hồ sơ đạo đức (P2), lịch thầy (P3)',-1,0],['Label Studio (P4), pilot 300 (O6)',-1,0],['Code benchmark trên dữ liệu giả (P5)',-1,0],['GPU, ngân sách API (P6)',-1,0]]],
-['A','A. Dữ liệu và gán nhãn',[['Gán pilot 300 · đã xong',1,1],['Đo đồng thuận, đáp án, sát hạch',1,2],['Hướng dẫn v1.4 (khóa 22/12)',2,2],['Phú Quốc thêm 5 video; rút test, dev, tập chẩn đoán',2,2],['Gán kép test 3.000 và tập chẩn đoán, khóa',3,5],['LLM gán trước một phần train',4,4],['Train/dev 12.000, gán kép 10%, 5% câu có đáp án',4,8],['Mốc kiểm khía cạnh (2.4.2)',6,6],['Gán từ đầu mẫu nhỏ, đo lệch LLM',4,8],['Đo hiệu năng người trên 600 câu test',5,6],['validate_absa, khóa toàn bộ GOLD',8,8],['Zenodo hạn chế, giữ DOI, datasheet',11,14],['Mở rộng POOL (11/12 – 31/01)',1,8]]],
+['A','A. Dữ liệu và gán nhãn',[['Gán pilot 300 · đã xong',1,1],['Đo đồng thuận, đáp án, sát hạch',1,2],['Hướng dẫn v1.4 (khóa 22/12)',2,2],['Rút test, dev, tập chẩn đoán · đã xong 16/12',1,1],['Phú Quốc thêm khoảng 8 video (vào train)',2,2],['Gán kép test 3.000 và tập chẩn đoán, khóa',3,5],['LLM gán trước một phần train',4,4],['Train/dev 12.000, gán kép 10%, 5% câu có đáp án',4,8],['Mốc kiểm khía cạnh (2.4.2)',6,6],['Gán từ đầu mẫu nhỏ, đo lệch LLM',4,8],['Đo hiệu năng người trên 600 câu test',5,6],['validate_absa, khóa toàn bộ GOLD',8,8],['Zenodo hạn chế, giữ DOI, datasheet',11,14],['Mở rộng POOL (11/12 – 31/01)',1,8]]],
 ['B','B. Mô hình và benchmark',[['Chạy thử trên pilot',1,2],['Benchmark sơ bộ trên test đã khóa',3,5],['Chạy xu hướng ~50% train',6,6],['Bộ lọc train (đo trên pilot)',1,2],['Benchmark chính thức, 5 seed',9,11],['Phân tích ~200 lỗi',10,11],['Thí nghiệm bổ sung',11,12]]],
 ['C','C. Viết bài và nộp',[['Related Work, §3 xây dựng dữ liệu',1,2],['§4.1–4.3 lược đồ, quy trình',3,3],['Datasheet, data statement',3,5],['§4.4–4.6, §5 theo số liệu',4,8],['§6 kết quả',9,11],['Thảo luận, giới hạn → bản thảo v1.0',11,12],['Thầy góp ý một vòng',13,14],['Sửa, kiểm định dạng, nộp LRE',15,15],['Dự phòng, hạn cứng 31/03',16,16]]]];
 const MS=[[new Date(2026,11,8),'G3',1],[new Date(2026,11,10),'G4',0],[new Date(2026,11,24),'Cổng pilot',1],[new Date(2027,0,22),'Mốc khía cạnh',0],[new Date(2027,0,14),'Khóa test',0],[new Date(2027,1,4),'Khóa GOLD',1],[new Date(2027,2,4),'v1.0',0],[new Date(2027,2,25),'Nộp',1],[new Date(2027,2,31),'Hạn cứng',1]];
@@ -300,7 +300,7 @@ const M=[['G1: video đã chốt, GOLD đã thu','03/12','report không còn "ch
 ['G2: phần việc của nhóm','07/12','100% dòng QC, PII, recheck; mọi dòng bất đồng có Chốt; kiểm mẫu 8.3 đạt','Người chưa đạt làm lại','Đủ 100%; S5 đã chốt; chưa ghi biên bản','now'],
 ['G3: khóa dữ liệu','09/12','O1–O5, O7, O8 đạt hoặc có lý do trong qc_log','Xử lý R1–R3','Đã khóa snapshot, có hash; chưa ghi biên bản','now'],
 ['G4: bàn giao','10/12','Checklist 8.4: 300 task, 9 tài khoản, P2, P3, P5, P6','Ghi việc thiếu, người, hạn mới','P1, P4 xong; P2, P3, P5, P6 chờ xác nhận','now'],
-['Cổng pilot','24/12','14.4: κ target, category, sentiment ≥ 0,60 (mục tiêu 0,80), không còn lỗi schema. 13.5: từng người κ và F1 span ≥ 0,70 so với đáp án. v1.4 đã khóa, test đã rút','κ < 0,60: sửa hướng dẫn, gán thử lại. Người chưa đạt sát hạch: đào tạo lại, sát hạch tập khác, chưa gán test','κ khoảng 0,77 (16/12); còn 165 lỗi schema; chưa có đáp án','now'],
+['Cổng pilot','24/12','14.4: κ target, category, sentiment ≥ 0,60 (mục tiêu 0,80), không còn lỗi schema. 13.5: từng người κ và F1 span ≥ 0,70 so với đáp án. v1.4 đã khóa, test đã rút','κ < 0,60: sửa hướng dẫn, gán thử lại. Người chưa đạt sát hạch: đào tạo lại, sát hạch tập khác, chưa gán test','κ khoảng 0,77 (16/12); còn 165 lỗi schema; đáp án nháp có, 41 câu chờ CN quyết; test đã rút 16/12','now'],
 ['Hướng dẫn v1.4 khóa','22/12','Có lịch sử phiên bản; quy tắc ranh giới span; đáp án đã chốt','Dời rút test, dùng tuần dự phòng','',''],
 ['Khóa tập test','14/01/2027','3.000 câu và 2 tập chẩn đoán gán kép, phân xử xong, IAA sau hiệu chỉnh','Benchmark sơ bộ chờ','',''],
 ['Mốc kiểm khía cạnh','tuần 6, ~22/01/2027','Mỗi điểm đến đang đúng tiến độ ≥ 2.000 khía cạnh','Tăng số câu train của điểm đến đó (2.4.2)','',''],
