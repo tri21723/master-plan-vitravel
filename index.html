@@ -168,12 +168,12 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--rule)}
 <li><b>Seed</b>: 5 cho mọi mô hình tinh chỉnh, mọi thiết lập (theo dàn ý §6.3).</li>
 <li><b>Nguồn nhãn</b>: LLM gán trước một phần train (<code>LLM_CORRECTED</code>); dev và test gán tay. Gán kép 10% train/dev.</li>
 <li><b>Phú Quốc</b>: khoảng 8 video POOL lên GOLD, vào train (test đã rút 16/12); người duyệt chấm ≥ 10/20 như S6; không cào mới. Chốt 16/12 (5 video ước tính chỉ được khoảng 1.900 khía cạnh). Thực tế 19/12: nhận đủ 8 video qua ba đợt (tính cả 2 video sát ngưỡng), Phú Quốc 40/40, 29 kênh, train chứa 2.410 câu; xét lại ở mốc tuần 6.</li>
-<li><b>Cần Thơ, Sa Pa, Hạ Long (S7, 19/12)</b>: đo kho train thì tỷ lệ câu có khía cạnh chỉ 24–45% (Cần Thơ 24%), nên chọn thêm video POOL theo sản lượng khía cạnh: Cần Thơ +10, Sa Pa +10, Hạ Long +3, cả ba 40/40. Ước lượng trần khía cạnh GOLD: Cần Thơ khoảng 1.360 (thiếu, hỏi thầy 20/12), Sa Pa 1.960, Hạ Long 1.990.</li>
+<li><b>Cần Thơ, Sa Pa, Hạ Long (S7, 19/12)</b>: đo kho train thì tỷ lệ câu có khía cạnh chỉ 24–45% (Cần Thơ 24%), nên chọn thêm video POOL theo sản lượng khía cạnh: Cần Thơ +10, Sa Pa +10, Hạ Long +3, cả ba 40/40. Tính lại (S8) khi bộ lọc chọn câu trong video (2.4.5 chỉ giới hạn 150 câu/video): tổng khía cạnh GOLD ước lượng, bộ lọc phủ 100% / 85%, Cần Thơ 2.040 / 1.850, Phú Quốc 1.980 / 1.760, bốn điểm đến còn lại ≥ 2.280.</li>
 <li><b>Sát hạch</b>: F1 span ≥ 0,70 tính theo khớp chồng lấn; bài báo báo cáo cả hai cách.</li>
 <li><b>Gán test</b>: cặp khác miền, xoay vòng 3 tuần (9 cặp khác nhau), người thứ ba thuộc miền còn lại, mỗi lô chèn 5% câu có đáp án (<code>meta/split/test_assignment.csv</code>).</li>
 <li><b>Phát hành</b>: Zenodo hạn chế, giữ DOI, kèm datasheet trước khi nộp; công khai sau khi bài được nhận và có ý kiến P2.</li>
 </ol>
-<p><b>Còn thiếu người:</b> người đo hiệu năng ngoài nhóm (trước 22/12), NT (trước 24/12), MH (code benchmark trước tuần 3). <b>Để sau:</b> P2, GPU (trước 05/02). <b>Hỏi thầy:</b> lịch góp ý P3 (bản tóm tắt <code>docs/tom_tat_gui_thay.md</code>); Cần Thơ chỉ đạt khoảng 1.360 khía cạnh trong trần 40 video. <b>Còn để sau:</b> mô hình cho bộ lọc train (nghiêng về mô hình mở nhỏ trên Colab), phải chốt trước 01/01.</p>
+<p><b>Còn thiếu người:</b> người đo hiệu năng ngoài nhóm (trước 22/12), NT (trước 24/12), MH (code benchmark trước tuần 3). <b>Để sau:</b> P2, GPU (trước 05/02). <b>Hỏi thầy:</b> lịch góp ý P3 (bản tóm tắt <code>docs/tom_tat_gui_thay.md</code>). <b>Còn để sau:</b> mô hình cho bộ lọc train (nghiêng về mô hình mở nhỏ trên Colab), phải chốt trước 01/01.</p>
 </div>
 </div>
 </div></section>
@@ -320,7 +320,7 @@ document.querySelector('#ms tbody').innerHTML=M.map(m=>`<tr><td><b>${esc(m[0])}<
 const st={done:'Đã xong',now:'Đang làm',next:'Đến 10/12',gate:'Cổng',dec:'Cần quyết định',later:''};
 document.getElementById('stages').innerHTML=ROWS.map((r,i)=>{const ns=Object.values(by).filter(n=>n.r===i).sort((a,b)=>a.l-b.l||a.y-b.y);return `<div class="stage"><h3>${esc(r[0])}</h3><div class="when">${esc(r[1])}</div><div class="scroll"><table class="stack"><thead><tr><th>Việc</th><th>Luồng</th><th>Thời gian</th><th>Người</th><th>Đầu ra, tiêu chí</th><th>File, lệnh</th></tr></thead><tbody>${ns.map(n=>`<tr><td><b>${esc(n.t)}</b>${st[n.s]?` <span class="tag ${n.s==='gate'?'next':n.s}">${st[n.s]}</span>`:''}</td><td>${esc(LANES[n.l])}</td><td>${esc(n.d)}</td><td>${esc(n.who)}</td><td>${esc(n.out)}</td><td>${n.f?`<code>${esc(n.f)}</code>`:''}</td></tr>`).join('')}</tbody></table></div></div>`}).join('');
 // rủi ro
-const R=[['Thiếu khía cạnh','r pilot 39%, m 1,34; mốc tuần 6 dưới tiến độ','Đo 19/12: trần khía cạnh Cần Thơ ~1.360, Sa Pa ~1.960, Hạ Long ~1.990. S7 đã thêm video theo sản lượng khía cạnh; bộ lọc train cần độ phủ cao; Cần Thơ chờ thầy quyết (ghi số thật, vượt 40 video, hay cào thêm)'],
+const R=[['Thiếu khía cạnh','r pilot 39%, m 1,34; mốc tuần 6 dưới tiến độ','Ước lượng S8: Cần Thơ 1.850–2.040, Phú Quốc 1.760–1.980 tùy độ phủ bộ lọc. Bộ lọc chọn câu trong video (độ phủ ≥ 0,85); đổi video train ít khía cạnh lấy video POOL lớn; vẫn thiếu thì tăng câu train (2.4.2), rồi mới tính cào thêm'],
 ['Người gán chưa đạt sát hạch','κ hoặc F1 span < 0,70 so với đáp án','Đào tạo lại, sát hạch bằng tập khác; chưa cho gán test'],
 ['Ranh giới span lệch','F1 span khớp chính xác 0,47 ở pilot','Quy tắc ranh giới trong v1.4; theo dõi bằng 5% câu có đáp án'],
 ['Thiếu phương ngữ miền Trung','Ước khoảng 60 câu trên GOLD, cần 300','Lấy dư cho train (STRATIFIED); ghi số thật'],
